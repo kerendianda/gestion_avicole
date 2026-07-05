@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Racha Agro Business{% endblock %}
+
+{% block body %}
+<div class="row align-items-center py-5">
+    <div class="col-md-6">
+        <h1 class="display-4 fw-bold text-primary mb-3">Gestion Avicole Intelligente</h1>
+        <p class="lead text-muted mb-4">
+            Suivez vos recettes, protégez votre épargne d'infrastructure, et maîtrisez le budget de fonctionnement de votre ferme avicole en temps réel.
+        </p>
+        {% if app.user %}
+            <a href="/dashboard" class="btn btn-primary btn-lg px-4 shadow">Accéder à mon Tableau de Bord</a>
+        {% else %}
+            <a href="/login" class="btn btn-dark btn-lg px-4 me-2 shadow">Se connecter</a>
+        {% endif %}
+    </div>
+    <div class="col-md-6 text-center mt-4 mt-md-0">
+        <div class="p-5 bg-white rounded shadow-sm display-1">🐓🐔🐤</div>
+    </div>
+</div>
+{% endblock %}

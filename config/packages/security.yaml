@@ -1,0 +1,51 @@
+security:
+    # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+    providers:
+        # used to reload user from session & other features (e.g. switch_user)
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    firewalls:
+        dev:
+            # Ensure dev tools and static assets are always allowed
+            pattern: ^/(_profiler|_wdt|assets|build)/
+            security: false
+        main:
+            lazy: true
+            provider: app_user_provider
+            
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+                # 💡 On retire default_target_path pour laisser le LoginController 
+                # décider de la redirection selon si c'est l'Admin ou l'User !
+
+            logout:
+                path: app_logout
+                target: app_login
+
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 604800
+                path: /
+
+    # 🔒 CONTRÔLE DES ACCÈS DIRECTS PAR URL
+    # Attention : Seule la PREMIÈRE règle qui correspond à l'URL est appliquée !
+    access_control:
+        # Permet l'accès aux pages de connexion et d'inscription pour les visiteurs anonymes
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/register, roles: PUBLIC_ACCESS }
+
+        # Protège l'espace Admin : SEUL le rôle ROLE_ADMIN peut y aller
+        - { path: ^/admin, roles: ROLE_ADMIN }
+
+        # Protège l'espace Éleveur : Il faut être connecté (ROLE_USER minimum)
+        - { path: ^/dashboard, roles: ROLE_USER }
+        - { path: ^/transaction, roles: ROLE_USER }

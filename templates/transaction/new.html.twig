@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau mouvement - Racha Agro Business{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-10"> 
+        
+        <div class="card shadow-sm border-0 p-4 mb-4 bg-white" style="border-radius: 12px;">
+            <div class="mb-4">
+                <h2 class="fw-bold text-primary d-flex align-items-center">
+                    <span class="me-2">➕</span> Enregistrer un mouvement financier
+                </h2>
+                <p class="text-muted small">Remplissez les champs ci-dessous pour mettre à jour la caisse de la ferme.</p>
+            </div>
+
+            {# 🚨 AFFICHAGE DES ERREURS DE SÉCURITÉ OU DE FLASHE #}
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-danger shadow-sm">{{ message }}</div>
+                {% endfor %}
+            {% endfor %}
+
+            {# 🔍 BLOC DE TRAQUE DES ERREURS INVISIBLES DE SYMFONY #}
+            {% if not form.vars.valid %}
+                <div class="alert alert-danger shadow-sm">
+                    <strong>⚠️ Le formulaire contient des erreurs :</strong>
+                    <ul class="mb-0 mt-2">
+                        {# Erreurs globales du formulaire #}
+                        {% for error in form.vars.errors %}
+                            <li>{{ error.message }}</li>
+                        {% endfor %}
+                        {# Erreurs spécifiques à chaque champ #}
+                        {% for child in form.children %}
+                            {% for error in child.vars.errors %}
+                                <li><strong>{{ child.vars.label }} :</strong> {{ error.message }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            {{ form_start(form) }}
+                <div class="mb-3">
+                    {{ form_label(form.type) }}
+                    {{ form_widget(form.type) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.amount) }}
+                    {{ form_widget(form.amount) }}
+                </div>
+                <div class="mb-4">
+                    {{ form_label(form.description) }}
+                    {{ form_widget(form.description) }}
+                </div>
+
+                {{ form_rest(form) }}
+
+                <button class="btn btn-primary w-100 py-2 fw-bold" type="submit" style="border-radius: 8px;">
+                    Valider le mouvement 
+                </button>
+            {{ form_end(form) }}
+        </div>
+
+    </div>
+</div>
+{% endblock %}
